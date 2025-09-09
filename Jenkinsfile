@@ -1,32 +1,35 @@
 pipeline {
     agent any
-    tools {
-        python 'Python3' // Имя Python, указанное в Global Tool Configuration
-    }
+
     stages {
         stage('Checkout') {
             steps {
                 git branch: 'main', credentialsId: 'github-jenkins-token', url: 'https://github.com/afaeffea/cicd.git'
             }
         }
+        
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install --upgrade pip' // Обновляем pip
-                bat 'python -m pip install -r requirements.txt' // Устанавливаем зависимости
+                bat 'python -m pip install -r requirements.txt'
             }
         }
+        
         stage('Run Tests') {
             steps {
-                bat 'python -m pytest tests/test_app.py -v --junitxml=results.xml'
+                bat 'python -m pytest test_app.py -v'
             }
         }
+        
         stage('Deploy') {
-            when { branch 'dev' }
+            when { 
+                branch 'dev' 
+            }
             steps {
-                bat 'python app.py'
+                bat 'start /B python app.py'
             }
         }
     }
+    
     post {
         always {
             echo 'Pipeline completed'
