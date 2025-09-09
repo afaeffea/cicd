@@ -1,35 +1,45 @@
 pipeline {
     agent any
-    tools {
-        python 'Python3'  // Имя из Global Tool Configuration
-    }
+
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', credentialsId: 'github-jenkins-token', url: 'https://github.com/afaeffea/cicd.git'            }
-        }
-        stage('Install Dependencies') {
-            steps {
-                sh 'pip install -r requirements.txt'
+                git branch: 'main', credentialsId: 'github-jenkins-token', url: 'https://github.com/afaeffea/cicd.git'
             }
         }
-        stage('Run Tests') {  // CI: Автотесты
+        
+        stage('Install Dependencies') {
             steps {
-                sh 'pytest tests/test_app.py -v'
+                bat 'pip install -r requirements.txt'
+            }
+        }
+        
+        stage('Run Tests') {
+            steps {
+                bat 'python -m pytest test_app.py -v'
             }
             post {
                 always {
-                    junit 'tests/*.xml'  // Для отчета (если pytest генерирует JUnit XML: добавьте --junitxml=results.xml в pytest)
+                    // Для генерации JUnit отчета сначала нужно настроить pytest
+                    // bat 'python -m pytest test_app.py -v --junitxml=test-results.xml'
+                    // junit 'test-results.xml'
                 }
             }
         }
-        stage('Deploy') {  // CD: Простой деплой (запустить app)
-            when { branch 'dev' }  // Только для dev ветки, для демонстрации CD
+        
+        stage('Deploy') {
+            when { 
+                branch 'dev' 
+            }
             steps {
-                sh 'python app.py'  // Или более сложный деплой, напр. docker build
+                // Для Windows лучше использовать запуск в фоне
+                bat 'start /B python app.py'
+                // Или просто сообщение о деплое
+                echo 'Application deployed (simulated for Windows)'
             }
         }
     }
+    
     post {
         always {
             echo 'Pipeline completed'
