@@ -18,13 +18,6 @@ pipeline {
             steps {
                 bat 'python -m pytest test_app.py -v'
             }
-            post {
-                always {
-                    // Для генерации JUnit отчета сначала нужно настроить pytest
-                    // bat 'python -m pytest test_app.py -v --junitxml=test-results.xml'
-                    // junit 'test-results.xml'
-                }
-            }
         }
         
         stage('Deploy') {
@@ -32,10 +25,7 @@ pipeline {
                 branch 'dev' 
             }
             steps {
-                // Для Windows лучше использовать запуск в фоне
                 bat 'start /B python app.py'
-                // Или просто сообщение о деплое
-                echo 'Application deployed (simulated for Windows)'
             }
         }
     }
