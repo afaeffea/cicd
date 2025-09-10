@@ -8,6 +8,12 @@ pipeline {
             }
         }
         
+        stage('Verify Workspace') {
+            steps {
+                bat 'dir "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd"'
+            }
+        }
+        
         stage('Install Dependencies') {
             steps {
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m ensurepip --upgrade'
@@ -19,7 +25,7 @@ pipeline {
         
         stage('Run Tests') {
             steps {
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest test_app.py -v'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest tests/test_app.py -v'
             }
         }
         
