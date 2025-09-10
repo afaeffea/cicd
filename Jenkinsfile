@@ -19,7 +19,7 @@ pipeline {
         
         stage('Run Tests') {
             steps {
-                bat 'set PYTHONUTF8=1 && python -m pytest test_app.py -v'            
+                bat 'set PYTHONUTF8=1 && "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" python -m pytest test_app.py -v'            
                 }
         }
         
