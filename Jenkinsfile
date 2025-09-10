@@ -19,8 +19,8 @@ pipeline {
         
         stage('Run Tests') {
             steps {
-                bat 'set PYTHONUTF8=1 && "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" python -m pytest test_app.py -v'            
-                }
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest test_app.py -v'
+            }
         }
         
         stage('Deploy') {
@@ -28,7 +28,7 @@ pipeline {
                 branch 'dev' 
             }
             steps {
-                bat 'start /B python app.py'
+                bat 'start /B "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" app.py'
             }
         }
     }
