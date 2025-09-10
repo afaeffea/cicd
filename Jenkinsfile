@@ -10,7 +10,7 @@ pipeline {
         
         stage('Install Dependencies') {
             steps {
-                bat '"C:\Users\User\AppData\Local\Programs\Python\Python310" -m pip install pytest'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310" -m pip install pytest'
             }
         }
         
