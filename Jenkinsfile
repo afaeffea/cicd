@@ -10,8 +10,7 @@ pipeline {
         
         stage('Install Dependencies') {
             steps {
-                bat '"C:\\Program Files\\Python39\\python.exe" -m pip install -r requirements.txt'
-                bat '"C:\\Program Files\\Python39\\python.exe" -m pip install pytest'
+                bat '"C:\\Program Files\\Python39\\python.exe" pip install pytest'
             }
         }
         
