@@ -7,12 +7,7 @@ pipeline {
                 git branch: 'main', credentialsId: 'github-jenkins-token', url: 'https://github.com/afaeffea/cicd.git'
             }
         }
-        
-        stage('Install Dependencies') {
-            steps {
-                bat 'pip install -r requirements.txt'
-            }
-        }
+
         
         stage('Run Tests') {
             steps {
