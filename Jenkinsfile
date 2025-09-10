@@ -7,12 +7,18 @@ pipeline {
                 git branch: 'main', credentialsId: 'github-jenkins-token', url: 'https://github.com/afaeffea/cicd.git'
             }
         }
-
+        
+        stage('Install Dependencies') {
+            steps {
+                bat '"C:\\Program Files\\Python39\\python.exe" -m pip install -r requirements.txt'
+                bat '"C:\\Program Files\\Python39\\python.exe" -m pip install pytest'
+            }
+        }
         
         stage('Run Tests') {
             steps {
-                bat 'python -m pytest test_app.py -v'
-            }
+                bat 'set PYTHONUTF8=1 && python -m pytest test_app.py -v'            
+                }
         }
         
         stage('Deploy') {
