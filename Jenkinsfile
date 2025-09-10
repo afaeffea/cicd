@@ -10,7 +10,7 @@ pipeline {
         
         stage('Install Dependencies') {
             steps {
-                bat '"C:\\Program Files\\Python39\\python.exe" pip install pytest'
+                bat bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python10\\python.exe" -m pip install pytest'
             }
         }
         
