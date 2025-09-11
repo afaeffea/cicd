@@ -33,7 +33,7 @@ pipeline {
                 branch 'dev' 
             }
             steps {
-                bat 'start /B "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" app.py'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" app.py'
             }
         }
     }
