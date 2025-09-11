@@ -4,4 +4,5 @@ app.config['TESTING'] = True
 
 @app.route('/')
 def hello():
-    return 'Hello, CI/CD World!'
+    print("Hello, CI/CD World!")
+    return "Hello, CI/CD World!"
