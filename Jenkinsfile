@@ -25,7 +25,10 @@ pipeline {
         
         stage('Run Tests') {
             steps {
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest tests/test_app.py -v'
+                bat 'echo Current directory: %CD%'
+                bat 'dir tests'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd\\tests\\test_app.py" -v --collect-only'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd\\tests\\test_app.py" -v'
             }
         }
         
