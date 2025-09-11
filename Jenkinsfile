@@ -19,15 +19,11 @@ pipeline {
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m ensurepip --upgrade'
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install --upgrade pip'
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install -r requirements'
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install pytest'
             }
         }
         
         stage('Run Tests') {
             steps {
-                bat 'echo Current directory: %CD%'
-                bat 'dir tests'
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd\\tests\\test.py" -v --collect-only'
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd\\tests\\test.py" -v'
             }
         }
