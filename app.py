@@ -7,6 +7,10 @@ app.config['TESTING'] = True
 @app.route('/')
 def hello():
     print("Hello, CI/CD World!")
+<<<<<<< HEAD
+=======
+    return "Hello, CI/CD World!"
+>>>>>>> main
 
 JENKINS_URL = "http://localhost:8080"
 JOB_NAME = "cicd"
