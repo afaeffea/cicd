@@ -4,14 +4,13 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', credentialsId: 'github-jenkins-token', url: 'https://github.com/afaeffea/cicd.git'
+                checkout scm
             }
         }
         
-        
         stage('Verify Workspace') {
             steps {
-                bat 'dir "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd"'
+                bat 'dir'
             }
         }
         
@@ -19,13 +18,13 @@ pipeline {
             steps {
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m ensurepip --upgrade'
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install --upgrade pip'
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install -r requirements'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install -r requirements.txt'
             }
         }
         
         stage('Run Tests') {
             steps {
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd\\tests\\test.py" -v'
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest tests/test.py -v'
             }
         }
         
