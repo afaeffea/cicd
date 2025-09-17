@@ -14,6 +14,7 @@ pipeline {
             }
         }
         
+        
         stage('Install Dependencies') {
             steps {
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m ensurepip --upgrade'
