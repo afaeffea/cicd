@@ -8,6 +8,7 @@ pipeline {
             }
         }
         
+        
         stage('Verify Workspace') {
             steps {
                 bat 'dir "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\cicd"'
