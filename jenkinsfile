@@ -3,9 +3,6 @@ pipeline {
 
     stages {
         stage('Checkout') {
-            when{
-                branch 'dev'
-            }
             steps {
                 checkout scm
             }
@@ -24,7 +21,7 @@ pipeline {
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pip install -r requirements'
             }
         }
-        
+
         stage('Run Tests') {
             steps {
                 bat '"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" -m pytest tests/test.py -v'
